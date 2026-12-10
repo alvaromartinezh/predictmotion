@@ -17,6 +17,10 @@
 
   function render(el) {
     if (!el || el.__pmAd) return;
+    // Hueco oculto por CSS (leader en móvil / leader-movil en escritorio): NO
+    // cargar el anuncio. Una impresión 0x0 es tráfico no válido para Adsterra
+    // (impresiones contadas a $0). Sin marcar __pmAd: si luego se ve, se pinta.
+    if (!el.getClientRects().length) return;
     el.__pmAd = true;
 
     var name = el.getAttribute("data-ad-slot");
