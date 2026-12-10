@@ -11,8 +11,8 @@ import time
 import urllib.error
 import urllib.request
 
-_BASE_V2   = "https://site.api.espn.com/apis/v2/sports/soccer"
-_BASE_SITE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+_BASE_V2   = "https://site.web.api.espn.com/apis/v2/sports/soccer"
+_BASE_SITE = "https://site.web.api.espn.com/apis/site/v2/sports/soccer"
 # NO poner un User-Agent tipo navegador ("Mozilla/..."): el bot-management de
 # ESPN/Cloudflare lo devuelve 403 desde IPs de datacenter (rompió el cron SEO en
 # silencio). El UA por defecto de urllib (Python-urllib/x.y) SÍ pasa; por eso

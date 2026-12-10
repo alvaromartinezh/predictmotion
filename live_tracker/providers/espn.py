@@ -19,7 +19,7 @@ from ..normalize import cross_reference, build_match_state
 from ..winprob import DEFAULT_MODEL
 from .base import MatchDataProvider
 
-_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+_BASE = "https://site.web.api.espn.com/apis/site/v2/sports/soccer"
 
 # Competiciones de SELECCIONES: ESPN traduce los nombres de país con `lang=es`
 # (France → Francia, Czechia → Chequia) y la web es en español. Los CLUBES no se

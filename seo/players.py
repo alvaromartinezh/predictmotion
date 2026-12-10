@@ -144,7 +144,7 @@ def _player_data(athlete: dict, team: dict, league_slug: str, season: str,
 
 def _fetch_roster(espn_code: str, team_row: dict, league_slug: str,
                   season: str, cuts: dict) -> list[dict]:
-    url = (f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}"
+    url = (f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{espn_code}"
             f"/teams/{team_row['id']}/roster")
     try:
         data = espn._get_json(url)

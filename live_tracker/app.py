@@ -33,6 +33,10 @@ _ESPN_PROXY_HOSTS = {
     "site.api.espn.com": "/apis/",
     "sports.core.api.espn.com": "/v2/",
 }
+# Desde ~2026-12-02 Akamai devuelve 403 a la IP de Oracle en site.api.espn.com
+# (cualquier UA); site.web.api.espn.com es el mismo backend (respuesta
+# byte-idéntica) y sí pasa. El navegador sigue pidiendo site.api.* al proxy.
+_ESPN_UPSTREAM = {"site.api.espn.com": "site.web.api.espn.com"}
 _espn_cache: dict[str, tuple[float, int, str, bytes]] = {}
 
 # `scoreboard?dates=AÑO` (año suelto, sin rango): la temporada completa de esa
@@ -153,7 +157,7 @@ class Handler(BaseHTTPRequestHandler):
         if not sub.startswith(prefix):
             return self._send(403, {"ok": False, "reason": "path-not-allowed"})
         query = self.path.split("?", 1)[1] if "?" in self.path else ""
-        url = "https://" + host + sub + (("?" + query) if query else "")
+        url = "https://" + _ESPN_UPSTREAM.get(host, host) + sub + (("?" + query) if query else "")
         try:
             status, ctype, body, max_age = _espn_fetch(url)
         except urllib.error.HTTPError as e:

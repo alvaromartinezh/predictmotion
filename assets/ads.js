@@ -35,7 +35,9 @@
     f.className = "ad-frame";
     f.title = "Publicidad";
     f.setAttribute("scrolling", "no");
-    f.setAttribute("loading", "lazy");
+    // SIN loading="lazy": en un iframe sin src, Firefox lanza la carga diferida de
+    // about:blank al hacerse visible y BORRA lo escrito con document.write (banner
+    // vacío, invoke.js abortado). Rompió todos los banners en Firefox 2026-08→12.
     // Sin esto, un creativo agresivo puede hacer top.location = ... o window.open()
     // y secuestrar toda la pestaña ("anuncio a pantalla completa" pese a que el
     // panel de Adsterra solo tiene banner/nativo activado — algún sub-afiliado se
